@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马克思主义基本原理 | 核心理论与当代价值</title>
+    <!-- 引入Tailwind CSS（CDN）保证跨浏览器兼容 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 自定义Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#d72638', // 主色调（红色系，契合主题）
+                        secondary: '#2c3e50', // 辅助色
+                        light: '#f8f9fa',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- 自定义样式 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .timeline-line {
+                @apply absolute left-1/2 top-0 h-full w-0.5 bg-gray-200 transform -translate-x-1/2;
+            }
+            .timeline-dot {
+                @apply absolute left-1/2 top-4 w-4 h-4 rounded-full bg-primary transform -translate-x-1/2 z-10;
+            }
+        }
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 导航栏滚动效果 */
+        .nav-scrolled {
+            @apply bg-white shadow-md text-secondary;
+        }
+    </style>
+</head>
+<body class="bg-light text-secondary antialiased">
+    <!-- 导航栏 -->
+    <nav id="main-nav" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4 px-4 md:px-8">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-bold text-white text-shadow md:text-primary">
+                <i class="fa-solid fa-book-open mr-2"></i>马克思主义基本原理
+            </a>
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-btn" class="md:hidden text-white text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <!-- 桌面端导航 -->
+            <ul class="hidden md:flex space-x-8 font-medium">
+                <li><a href="#hero" class="hover:text-primary transition-colors">首页</a></li>
+                <li><a href="#core-theory" class="hover:text-primary transition-colors">核心原理</a></li>
+                <li><a href="#development" class="hover:text-primary transition-colors">发展历程</a></li>
+                <li><a href="#practice" class="hover:text-primary transition-colors">当代实践</a></li>
+            </ul>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-lg py-4 px-4">
+            <ul class="space-y-4 font-medium">
+                <li><a href="#hero" class="block hover:text-primary transition-colors">首页</a></li>
+                <li><a href="#core-theory" class="block hover:text-primary transition-colors">核心原理</a></li>
+                <li><a href="#development" class="block hover:text-primary transition-colors">发展历程</a></li>
+                <li><a href="#practice" class="block hover:text-primary transition-colors">当代实践</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区（Banner） -->
+    <section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- 背景图（插画风格，保证新颖性） -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/id/1076/1920/1080" alt="马克思主义思想插画" class="w-full h-full object-cover opacity-80">
+            <div class="absolute inset-0 bg-gradient-to-r from-secondary/80 to-primary/50"></div>
+        </div>
+        <!-- 英雄区内容 -->
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold text-white text-shadow mb-6">
+                马克思主义基本原理
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.5rem)] text-white text-shadow mb-8 max-w-3xl mx-auto">
+                揭示人类社会发展规律，指引当代中国前行方向
+            </p>
+            <a href="#core-theory" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-lg transition-all transform hover:scale-105">
+                了解核心原理 <i class="fa-solid fa-arrow-down ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 核心原理部分 -->
+    <section id="core-theory" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-secondary mb-4">核心理论体系</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto">
+                    马克思主义基本原理是由马克思主义哲学、政治经济学和科学社会主义三大部分构成的科学理论体系
+                </p>
+            </div>
+
+            <!-- 原理卡片网格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 辩证唯物主义 -->
+                <div class="bg-light rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/1047/800/600" alt="辩证唯物主义" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-mind text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">辩证唯物主义</h3>
+                        <p class="text-gray-600">
+                            认为物质是第一性的，意识是第二性的，物质决定意识；矛盾是事物发展的根本动力，包含对立统一、质量互变、否定之否定三大规律。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 历史唯物主义 -->
+                <div class="bg-light rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/1059/800/600" alt="历史唯物主义" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-timeline text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">历史唯物主义</h3>
+                        <p class="text-gray-600">
+                            揭示人类社会发展的一般规律，认为社会存在决定社会意识，生产力与生产关系的矛盾是社会发展的根本动力，阶级斗争是阶级社会发展的直接动力。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 剩余价值理论 -->
+                <div class="bg-light rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/1035/800/600" alt="剩余价值理论" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-sack-dollar text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">剩余价值理论</h3>
+                        <p class="text-gray-600">
+                            揭示资本主义剥削的本质，指出剩余价值是由雇佣工人创造的、被资本家无偿占有的、超过劳动力价值的价值，是资本主义生产方式的核心。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 科学社会主义 -->
+                <div class="bg-light rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/1069/800/600" alt="科学社会主义" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-flag text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">科学社会主义</h3>
+                        <p class="text-gray-600">
+                            论证了无产阶级推翻资本主义制度、建立社会主义制度的历史必然性，阐明了无产阶级政党的领导作用和共产主义社会的基本特征。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 实践与认识辩证统一 -->
+                <div class="bg-light rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/1082/800/600" alt="实践与认识辩证统一" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-handshake-angle text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">实践与认识辩证统一</h3>
+                        <p class="text-gray-600">
+                            实践是认识的来源、动力、目的和检验真理的唯一标准，认识对实践具有反作用，实践、认识、再实践、再认识是认识发展的总规律。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 唯物辩证法的范畴 -->
+                <div class="bg-light rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/1043/800/600" alt="唯物辩证法的范畴" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-diagram-project text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">唯物辩证法的范畴</h3>
+                        <p class="text-gray-600">
+                            包括原因与结果、必然性与偶然性、可能性与现实性、内容与形式、本质与现象等，是对客观事物普遍联系和发展规律的具体反映。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 发展历程时间轴 -->
+    <section id="development" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-secondary mb-4">马克思主义发展历程</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto">
+                    马克思主义自诞生以来，始终与时代同步、与实践同行，不断丰富和发展
+                </p>
+            </div>
+
+            <!-- 时间轴容器 -->
+            <div class="relative max-w-4xl mx-auto">
+                <div class="timeline-line"></div>
+
+                <!-- 时间节点1：《共产党宣言》发表 -->
+                <div class="relative mb-16">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-white rounded-lg shadow-md p-6 ml-auto mr-0 w-5/6 md:w-2/3">
+                        <h3 class="text-xl font-bold text-primary mb-2">1848年 · 《共产党宣言》发表</h3>
+                        <p class="text-gray-600">
+                            马克思、恩格斯合著的《共产党宣言》发表，标志着马克思主义的正式诞生，第一次全面系统地阐述了科学社会主义理论。
+                        </p>
+                        <img src="https://picsum.photos/id/1068/800/400" alt="共产党宣言" class="w-full h-48 object-cover rounded mt-4">
+                    </div>
+                </div>
+
+                <!-- 时间节点2：《资本论》出版 -->
+                <div class="relative mb-16">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-white rounded-lg shadow-md p-6 mr-auto ml-0 w-5/6 md:w-2/3">
+                        <h3 class="text-xl font-bold text-primary mb-2">1867年 · 《资本论》第一卷出版</h3>
+                        <p class="text-gray-600">
+                            《资本论》是马克思最主要的著作，揭示了资本主义生产方式的内在矛盾和运动规律，为政治经济学奠定了科学基础。
+                        </p>
+                        <img src="https://picsum.photos/id/1071/800/400" alt="资本论" class="w-full h-48 object-cover rounded mt-4">
+                    </div>
+                </div>
+
+                <!-- 时间节点3：列宁主义发展 -->
+                <div class="relative mb-16">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-white rounded-lg shadow-md p-6 ml-auto mr-0 w-5/6 md:w-2/3">
+                        <h3 class="text-xl font-bold text-primary mb-2">20世纪初 · 列宁主义形成</h3>
+                        <p class="text-gray-600">
+                            列宁结合帝国主义时代的新特征，发展了马克思主义，提出了社会主义革命可以在一国或数国首先胜利的理论，领导了十月革命。
+                        </p>
+                        <img src="https://picsum.photos/id/1074/800/400" alt="列宁主义" class="w-full h-48 object-cover rounded mt-4">
+                    </div>
+                </div>
+
+                <!-- 时间节点4：中国化马克思主义 -->
+                <div class="relative mb-16">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-white rounded-lg shadow-md p-6 mr-auto ml-0 w-5/6 md:w-2/3">
+                        <h3 class="text-xl font-bold text-primary mb-2">20世纪至今 · 马克思主义中国化</h3>
+                        <p class="text-gray-600">
+                            中国共产党把马克思主义基本原理同中国具体实际相结合，先后形成了毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观、习近平新时代中国特色社会主义思想。
+                        </p>
+                        <img src="https://picsum.photos/id/1081/800/400" alt="马克思主义中国化" class="w-full h-48 object-cover rounded mt-4">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 当代实践意义 -->
+    <section id="practice" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-secondary mb-4">当代实践与时代价值</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto">
+                    马克思主义基本原理依然是认识世界、改造世界的强大思想武器，为当代中国发展提供根本遵循
+                </p>
+            </div>
+
+            <!-- 实践价值卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-6 bg-light p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="md:w-1/4 flex items-center justify-center">
+                        <i class="fa-solid fa-chart-line text-5xl text-primary"></i>
+                    </div>
+                    <div class="md:w-3/4">
+                        <h3 class="text-xl font-bold mb-3">指引经济高质量发展</h3>
+                        <p class="text-gray-600">
+                            运用马克思主义政治经济学原理，把握经济发展规律，推动供给侧结构性改革，构建新发展格局，实现经济发展质量、效率、动力的变革。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-6 bg-light p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="md:w-1/4 flex items-center justify-center">
+                        <i class="fa-solid fa-users text-5xl text-primary"></i>
+                    </div>
+                    <div class="md:w-3/4">
+                        <h3 class="text-xl font-bold mb-3">推进社会治理现代化</h3>
+                        <p class="text-gray-600">
+                            以历史唯物主义为指导，把握社会矛盾运动规律，统筹发展和安全，保障和改善民生，推进共同富裕，建设共建共治共享的社会治理格局。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-6 bg-light p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="md:w-1/4 flex items-center justify-center">
+                        <i class="fa-solid fa-globe text-5xl text-primary"></i>
+                    </div>
+                    <div class="md:w-3/4">
+                        <h3 class="text-xl font-bold mb-3">引领全球治理变革</h3>
+                        <p class="text-gray-600">
+                            运用马克思主义世界历史理论，倡导构建人类命运共同体，推动全球治理体系朝着更加公正合理的方向发展，为世界和平与发展贡献中国智慧。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-6 bg-light p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="md:w-1/4 flex items-center justify-center">
+                        <i class="fa-solid fa-lightbulb text-5xl text-primary"></i>
+                    </div>
+                    <div class="md:w-3/4">
+                        <h3 class="text-xl font-bold mb-3">指导思想理论创新</h3>
+                        <p class="text-gray-600">
+                            坚持解放思想、实事求是、与时俱进、求真务实，不断推进马克思主义中国化时代化，用发展着的马克思主义指导新的实践。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-secondary text-white py-10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-2">马克思主义基本原理宣传</h3>
+                    <p class="text-gray-300">以科学理论指引前行方向</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-white hover:text-primary transition-colors">
+                        <i class="fa-solid fa-book mr-1"></i> 理论学习
+                    </a>
+                    <a href="#" class="text-white hover:text-primary transition-colors">
+                        <i class="fa-solid fa-graduation-cap mr-1"></i> 学习资源
+                    </a>
+                    <a href="#" class="text-white hover:text-primary transition-colors">
+                        <i class="fa-solid fa-envelope mr-1"></i> 联系我们
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>© 2025 马敬丹 | 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript交互逻辑 -->
+    <script>
+        // 导航栏滚动效果
+        const nav = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('nav-scrolled');
+            } else {
+                nav.classList.remove('nav-scrolled');
+            }
+        });
+
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // 切换菜单图标
+            const icon = menuBtn.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.replace('fa-bars', 'fa-times');
+            } else {
+                icon.classList.replace('fa-times', 'fa-bars');
+            }
+        });
+
+        // 点击移动端菜单项关闭菜单
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.querySelector('i').classList.replace('fa-times', 'fa-bars');
+            });
+        });
+
+        // 图片加载失败处理（保证兼容性）
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('error', () => {
+                img.src = 'https://picsum.photos/800/600'; // 备用图片
+                img.alt = '马克思主义相关图片';
+            });
+        });
+    </script>
+</body>
+</html>
